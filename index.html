@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed Test</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="particles-js"></div>
+  <div class="container">
+    <h1 class="fancy-title">K&M Typing Speed Test</h1>
+    <div class="controls">
+      <input type="text" id="username" placeholder="Enter your name" aria-label="Your name">
+      <select id="difficulty" aria-label="Select difficulty level">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+      <select id="theme-selector" aria-label="Select theme">
+        <option value="ocean">Ocean</option>
+        <option value="lavender">Lavender</option>
+      </select>
+      <button class="toggle-dark" aria-label="Toggle dark mode"><i class="fas fa-moon"></i> Dark Mode</button>
+    </div>
+    <div id="countdown-display" aria-live="polite">Time Limit: 60 seconds</div>
+    <div id="test-text">Click start to begin typing test.</div>
+    <input type="text" id="input-box" disabled aria-label="Type the text here">
+    <div id="suggestions" aria-live="polite"></div>
+    <div class="progress-bar">
+      <div id="progress"></div>
+    </div>
+    <div id="stats">
+      <p id="wpm" title="Words Per Minute (your typing speed)" aria-label="Words Per Minute">0</p>
+      <p id="accuracy" title="Accuracy (percentage of correct characters)" aria-label="Accuracy">100</p>
+      <p id="errors" title="Errors (number of incorrect characters)" aria-label="Errors">0</p>
+      <p id="timer" class="timer" aria-label="Time remaining">0/60</p>
+    </div>
+    <div id="results-summary" aria-live="polite"></div>
+    <div class="buttons">
+      <button id="start-btn">Start</button>
+      <button id="reset-btn">Reset</button>
+      <button id="download-btn">Download Results</button>
+    </div>
+    <div id="leaderboard">
+      <h3>🏆 Leaderboard</h3>
+      <ol>
+        <li>No entries yet.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="credit-left">NAME: Krrish Malik, UID: 23BCS13075</div>
+  <div class="credit-right">NAME: Murtuja, UID: 23BCS13248</div>
+  <div class="credit-top-left">⚜️</div>
+  <div class="credit-top-right">⚜️</div>
+  <audio id="start-sound" src="https://www.soundjay.com/buttons/beep-01a.mp3"></audio>
+  <audio id="complete-sound" src="https://www.soundjay.com/buttons/beep-02.mp3"></audio>
+  <audio id="leaderboard-sound" src="https://www.soundjay.com/buttons/beep-03.mp3"></audio>
+
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

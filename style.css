@@ -1,0 +1,426 @@
+/* Importing modern fonts for a professional look */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* CSS Variables for themes */
+:root {
+  /* Ocean Theme */
+  --primary-color: 0, 102, 204; /* Professional blue */
+  --primary-dark: 0, 51, 153; /* Darker blue */
+  --secondary-color: 51, 153, 255;
+  --background: 240, 243, 246; /* Kept for fallback, not used directly */
+  --text: 33, 37, 41; /* Dark gray for text */
+  --card-bg: 255, 255, 255; /* White cards */
+  --shadow: 0, 0, 0, 0.15; /* Slightly stronger shadow for depth */
+}
+
+/* Lavender Theme */
+.theme-lavender {
+  --primary-color: 108, 99, 255;
+  --primary-dark: 90, 82, 212;
+  --secondary-color: 147, 140, 255;
+  --background: 242, 241, 255;
+  --text: 33, 37, 41;
+  --card-bg: 255, 255, 255;
+  --shadow: 0, 0, 0, 0.15;
+}
+
+/* Dark Mode Adjustments */
+body.dark {
+  --background: 25, 29, 35;
+  --text: 230, 230, 230;
+  --card-bg: 35, 39, 47;
+  --shadow: 0, 0, 0, 0.4;
+}
+
+/* General Body Styles */
+body {
+  margin: 0;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+  background-size: cover;
+  color: rgb(var(--text));
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+body.loaded {
+  opacity: 1;
+}
+
+/* Particles Background */
+#particles-js {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  opacity: 0.2;
+}
+
+/* Container for Main Content */
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: rgba(var(--card-bg), 0.98);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(var(--shadow));
+  z-index: 1;
+  position: relative;
+}
+
+/* Fancy Title Styling */
+.fancy-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, rgb(var(--primary-color)), rgb(var(--primary-dark)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 1px 1px 3px rgba(var(--shadow));
+  animation: fadeIn 1s ease-in-out;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+body.dark .fancy-title {
+  text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.2);
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Controls Section */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Input and Select Styling */
+input, select {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid rgba(var(--primary-color), 0.3);
+  border-radius: 8px;
+  background: rgb(var(--card-bg));
+  color: rgb(var(--text));
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: rgb(var(--primary-color));
+  box-shadow: 0 0 0 3px rgba(var(--primary-color), 0.1);
+}
+
+body.dark input, body.dark select {
+  border-color: rgba(var(--primary-color), 0.5);
+  background: rgba(var(--card-bg), 0.8);
+}
+
+/* Buttons */
+button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  background: rgb(var(--primary-color));
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: rgb(var(--primary-dark));
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.toggle-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(var(--primary-color), 0.1);
+  color: rgb(var(--primary-color));
+}
+
+.toggle-dark:hover {
+  background: rgba(var(--primary-color), 0.2);
+}
+
+body.dark .toggle-dark {
+  background: rgba(var(--primary-color), 0.2);
+  color: rgb(var(--secondary-color));
+}
+
+/* Test Text Area */
+#test-text {
+  background: rgba(var(--background), 0.9);
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin: 1rem 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  min-height: 100px;
+  border: 1px solid rgba(var(--primary-color), 0.2);
+}
+
+#test-text .word .correct {
+  color: #28a745;
+}
+
+#test-text .word .incorrect {
+  color: #dc3545;
+  text-decoration: underline;
+}
+
+#test-text .word.current-word span {
+  background: rgba(var(--primary-color), 0.1);
+}
+
+/* Input Box */
+#input-box {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1.1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--primary-color), 0.3);
+  margin-bottom: 1rem;
+  background: rgb(var(--card-bg));
+  color: rgb(var(--text));
+}
+
+#input-box:disabled {
+  background: rgba(var(--background), 0.5);
+  cursor: not-allowed;
+}
+
+/* Suggestions */
+#suggestions {
+  color: rgb(var(--primary-color));
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Progress Bar */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(var(--primary-color), 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+#progress {
+  height: 100%;
+  width: 0;
+  background: rgb(var(--primary-color));
+  transition: width 0.3s ease;
+}
+
+/* Stats Section */
+#stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+#stats p {
+  margin: 0;
+  padding: 0.75rem;
+  background: rgba(var(--primary-color), 0.05);
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  position: relative;
+}
+
+#stats p::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: rgba(var(--text), 0.7);
+  margin-bottom: 0.25rem;
+}
+
+/* Results Summary */
+#results-summary {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: rgba(var(--primary-color), 0.05);
+  border-radius: 8px;
+  text-align: center;
+}
+
+#results-summary h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: rgb(var(--primary-color));
+}
+
+.result-metric {
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.result-explanation {
+  font-size: 0.9rem;
+  color: rgba(var(--text), 0.7);
+}
+
+.performance-level {
+  font-weight: 500;
+  margin-top: 1rem;
+}
+
+.performance-good { color: #28a745; }
+.performance-average { color: #ffc107; }
+.performance-poor { color: #dc3545; }
+
+/* Buttons Section */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+/* Leaderboard */
+#leaderboard {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: rgba(var(--primary-color), 0.05);
+  border-radius: 8px;
+}
+
+#leaderboard h3 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: rgb(var(--primary-color));
+}
+
+#leaderboard ol {
+  padding-left: 1.5rem;
+}
+
+#leaderboard li {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+#leaderboard small {
+  color: rgba(var(--text), 0.7);
+}
+
+/* Countdown Display */
+#countdown-display {
+  text-align: center;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: rgb(var(--primary-color));
+}
+
+/* Corner Credits Styling */
+.credit-left, .credit-right, .credit-top-left, .credit-top-right {
+  position: fixed;
+  font-size: 0.9rem;
+  font-weight: 400;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  color: rgb(var(--text));
+  background: rgba(var(--card-bg), 0.8);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(var(--shadow));
+  z-index: 10;
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: fadeIn 1s ease-in-out forwards;
+}
+
+.credit-left {
+  bottom: 1rem;
+  left: 1rem;
+}
+
+.credit-right {
+  bottom: 1rem;
+  right: 1rem;
+}
+
+.credit-top-left {
+  top: 1rem;
+  left: 1rem;
+}
+
+.credit-top-right {
+  top: 1rem;
+  right: 1rem;
+}
+
+body.dark .credit-left, body.dark .credit-right, body.dark .credit-top-left, body.dark .credit-top-right {
+  background: rgba(var(--card-bg), 0.9);
+  color: rgb(var(--text));
+}
+
+.theme-lavender .credit-left, .theme-lavender .credit-right, .theme-lavender .credit-top-left, .theme-lavender .credit-top-right {
+  background: rgba(var(--card-bg), 0.85);
+  color: rgb(var(--text));
+}
+
+/* Hover Effect for Interactivity */
+.credit-left:hover, .credit-right:hover, .credit-top-left:hover, .credit-top-right:hover {
+  background: rgba(var(--primary-color), 0.1);
+  transform: translateY(-2px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+  .container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+
+  .fancy-title {
+    font-size: 1.8rem;
+  }
+
+  #test-text {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+
+  #input-box {
+    font-size: 1rem;
+  }
+
+  button {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  #stats p {
+    font-size: 1rem;
+  }
+
+  .credit-left, .credit-right, .credit-top-left, .credit-top-right {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+  }
+}
